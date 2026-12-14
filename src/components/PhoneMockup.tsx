@@ -217,8 +217,11 @@ export function PhoneMockup() {
             <p className="mx-auto w-fit rounded-md bg-white/90 px-2.5 py-1 text-[11px] font-medium text-muted shadow-sm">
               Today
             </p>
-            <p className="mx-auto max-w-[92%] rounded-lg bg-sand px-3 py-2 text-center text-[11px] leading-snug text-[#7a6a4f] shadow-sm">
-              Demonstration only — a fictional clinic, not a live WhatsApp connection.
+            <p className="mx-auto max-w-[80%] rounded-lg bg-sand px-3 py-2 text-center text-[11px] leading-snug text-[#7a6a4f] shadow-sm">
+              Demonstration only —
+              <br />a fictional clinic,
+              <br />
+              not a live WhatsApp connection.
             </p>
 
             {messages.map((msg) => {

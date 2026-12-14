@@ -29,7 +29,7 @@ function FloatingCard({
   return (
     <div
       aria-hidden="true"
-      className={`absolute z-10 hidden items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 shadow-lift md:flex ${className ?? ""}`}
+      className={`absolute z-30 hidden items-center gap-3 rounded-2xl border border-line bg-white px-4 py-3 shadow-lift md:flex lg:hidden xl:flex ${className ?? ""}`}
     >
       <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-100 text-brand-700">
         {icon}
@@ -169,13 +169,13 @@ export function Hero() {
               style={{ transform: `translateY(${y * 0.07}px)` }}
             >
               <FloatingCard
-                className="-left-4 top-24 animate-float-slow lg:-left-14"
+                className="-left-16 top-32 animate-float-slow xl:-left-28"
                 icon={<Clock3 className="size-5" />}
                 title="Outside clinic hours"
                 subtitle="Conversation guided, details captured"
               />
               <FloatingCard
-                className="-right-2 top-10 animate-float-slower lg:-right-10"
+                className="-right-2 top-10 animate-float-slower xl:-right-6"
                 icon={<Sheet className="size-5" />}
                 title="Enquiry captured"
                 subtitle="Added to your Google Sheet"
