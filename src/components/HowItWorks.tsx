@@ -1,32 +1,32 @@
-import { ClipboardList, ListChecks, MessageCircle, Sheet } from "lucide-react";
+import { Mic, PhoneCall, PhoneForwarded, Sheet } from "lucide-react";
 import { ScrollLine } from "@/components/motion";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 
 const STEPS = [
   {
-    icon: MessageCircle,
-    title: "A patient messages your clinic",
+    icon: PhoneCall,
+    title: "Patient calls your regular number",
     description:
-      "They start a conversation on your clinic's WhatsApp number — during the day, in the evening, whenever it suits them.",
+      "They dial the exact clinic number on Google Maps—no number change needed.",
   },
   {
-    icon: ListChecks,
-    title: "Tiggy offers clear options",
+    icon: PhoneForwarded,
+    title: "Call forwards when you're busy or closed",
     description:
-      "Patients choose from the options your clinic has configured: appointments, treatment information, timings and more.",
+      "If your receptionist doesn’t pick up (or after 8 PM), Tiggy answers in under 2 seconds.",
   },
   {
-    icon: ClipboardList,
-    title: "They share their enquiry",
+    icon: Mic,
+    title: "Tiggy answers & books",
     description:
-      "Tiggy guides them through the questions and collects the details and appointment preferences you need.",
+      "Answers fee/timing questions and confirms an open doctor slot naturally by voice.",
   },
   {
     icon: Sheet,
-    title: "Your clinic stays organised",
+    title: "Saved to your Google Sheet",
     description:
-      "The captured details are recorded in your Google Sheet, ready for your team to review and follow up.",
+      "Your team sees the booking, patient phone number, and call summary ready in the morning.",
   },
 ];
 
@@ -42,10 +42,10 @@ export function HowItWorks() {
           eyebrow="How it works"
           title={
             <span id="how-it-works-heading">
-              Simple for patients. Organised for your clinic.
+              Simple for patients. Zero setup stress for your clinic.
             </span>
           }
-          description="From first message to a tidy enquiry record — in four straightforward steps."
+          description="From the first ring to a confirmed booking in your sheet — in four straightforward steps."
         />
 
         <div className="relative mt-16">

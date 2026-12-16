@@ -1,9 +1,9 @@
 const ITEMS = [
-  "Structured conversations",
-  "Clinic-specific information",
-  "Appointment requests",
-  "Organised enquiries",
-  "Works outside clinic hours",
+  "24/7 voice receptionist",
+  "Speaks English, Hindi & Kannada",
+  "Keeps your existing number",
+  "Books into Google Sheets",
+  "Zero missed calls",
 ];
 
 function MarqueeRow({ hidden = false }: { hidden?: boolean }) {

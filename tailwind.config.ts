@@ -65,6 +65,7 @@ const config: Config = {
         "msg-in": "msgIn 0.35s cubic-bezier(0.22,1,0.36,1) both",
         "fade-in": "fadeIn 0.5s ease both",
         marquee: "marquee 32s linear infinite",
+        eq: "eq 0.9s ease-in-out infinite",
       },
       keyframes: {
         floatSlow: {
@@ -82,6 +83,10 @@ const config: Config = {
         marquee: {
           from: { transform: "translateX(0)" },
           to: { transform: "translateX(-50%)" },
+        },
+        eq: {
+          "0%, 100%": { transform: "scaleY(0.35)" },
+          "50%": { transform: "scaleY(1)" },
         },
       },
     },

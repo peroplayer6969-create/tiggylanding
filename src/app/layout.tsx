@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+// Tiggy Voice — AI voice receptionist landing page
 import { Inter, Manrope, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
@@ -23,20 +24,20 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Tiggy — WhatsApp Enquiry Assistant for Independent Clinics",
+  title: "Tiggy Voice — AI Voice Receptionist for Independent Indian Clinics",
   description:
-    "Tiggy helps independent clinics manage incoming WhatsApp enquiries through structured, automated conversations — sharing clinic information and capturing appointment requests, even outside clinic hours.",
+    "Tiggy Voice answers your clinic's incoming phone calls 24/7 in English, Hindi, and Kannada — handling routine questions and booking appointments straight into your Google Sheet, even when your front desk is busy or closed.",
   keywords: [
-    "WhatsApp assistant for clinics",
-    "clinic enquiry assistant",
-    "dental clinic WhatsApp",
-    "appointment requests",
-    "patient enquiries",
+    "AI voice receptionist for clinics",
+    "clinic phone answering service",
+    "AI receptionist India",
+    "missed call appointment booking",
+    "Tiggy Voice",
   ],
   openGraph: {
-    title: "Tiggy — WhatsApp Enquiry Assistant for Independent Clinics",
+    title: "Tiggy Voice — AI Voice Receptionist for Independent Indian Clinics",
     description:
-      "Structured WhatsApp conversations that share your clinic's information and capture appointment requests — organised in Google Sheets.",
+      "A 24/7 AI voice receptionist that answers patient calls in English, Hindi, and Kannada and books appointments straight into Google Sheets — on your existing number.",
     type: "website",
   },
 };

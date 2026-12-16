@@ -8,10 +8,10 @@
  * - No email address, phone number or physical address is invented here.
  */
 export const SITE = {
-  name: "tiggy",
+  name: "tiggy voice",
   demoFormEndpoint: "" as string,
-  // Set to a WhatsApp click-to-chat URL (https://wa.me/...) once a number exists.
-  whatsappDemoUrl: "" as string,
+  // Bangalore demo line / callback URL for Tiggy Voice demos, once available.
+  voiceDemoUrl: "" as string,
 } as const;
 
 export const NAV_LINKS = [

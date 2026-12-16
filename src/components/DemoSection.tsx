@@ -20,7 +20,7 @@ export function DemoSection() {
           dark
           eyebrow="Demo"
           title={<span id="demo-heading">See Tiggy in action.</span>}
-          description="A short walkthrough of a patient enquiry, from first message to an organised record for the clinic team."
+          description="A short walkthrough of a patient call, from first ring to a confirmed booking in your sheet."
         />
 
         <Reveal delay={120}>
@@ -45,9 +45,9 @@ export function DemoSection() {
                     The demo video is on its way.
                   </p>
                   <p className="max-w-md text-pretty text-sm leading-relaxed text-cream/75">
-                    In the meantime, try the interactive conversation at the top
-                    of this page — tap the options in the chat to see a patient
-                    enquiry unfold.
+                    In the meantime, try the interactive sample call at the top
+                    of this page — press &ldquo;Start Sample Call&rdquo; to see a
+                    patient booking happen by voice.
                   </p>
                   <Button asChild variant="mint" size="sm">
                     <a href="#top">
@@ -73,8 +73,9 @@ export function DemoSection() {
                       <Play className="ml-1 size-8 fill-current" aria-hidden="true" />
                     </button>
                   </span>
-                  <p className="text-sm text-cream/75">
-                    Product walkthrough — coming soon
+                  <p className="max-w-md text-sm text-cream/75">
+                    Live voice call walkthrough — coming soon (or dial our
+                    Bangalore demo line)
                   </p>
                 </>
               )}

@@ -9,28 +9,28 @@ const CLINICS = [
     icon: Smile,
     title: "Dental clinics",
     description:
-      "Treatment questions, appointment requests and practice information — handled consistently on WhatsApp.",
+      "Treatment questions, appointment requests and practice information — handled consistently by phone.",
     tags: ["Appointments", "Treatments", "Timings"],
   },
   {
     icon: Sparkles,
     title: "Dermatology & skin clinics",
     description:
-      "Structured enquiries about consultations and treatments, with the details your team needs captured up front.",
+      "Consultation and treatment enquiries by phone, with the details your team needs captured up front.",
     tags: ["Consultations", "Treatments", "Enquiries"],
   },
   {
     icon: PersonStanding,
     title: "Physiotherapy practices",
     description:
-      "Appointment requests and practice information shared the same way, every time — even between sessions.",
+      "Appointment requests and practice information by phone, the same way every time — even between sessions.",
     tags: ["Appointments", "Practice info", "FAQs"],
   },
   {
     icon: Stethoscope,
     title: "Other specialist clinics",
     description:
-      "Any independent, appointment-based practice that takes patient enquiries on WhatsApp.",
+      "Any independent, appointment-based practice that takes patient enquiries on the phone.",
     tags: ["Enquiries", "Requests", "Information"],
   },
 ];
@@ -50,7 +50,7 @@ export function WhoItsFor() {
               Designed for independent clinics and specialist practices.
             </span>
           }
-          description="If your patients message you on WhatsApp to ask questions or request appointments, Tiggy was built for you."
+          description="If your patients call to ask questions or book appointments, Tiggy Voice was built for you."
         />
 
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -65,7 +65,7 @@ export function WhoItsFor() {
                 </CardHeader>
                 <div className="px-6 pb-6">
                   <p className="text-[15px] leading-relaxed text-muted">{clinic.description}</p>
-                  <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Handled on WhatsApp">
+                  <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Handled by phone">
                     {clinic.tags.map((tag) => (
                       <li key={tag}>
                         <Badge className="border-line bg-cream px-2.5 py-0.5 text-[11px] font-medium text-ink/70">

@@ -25,7 +25,8 @@ export function Logo({ dark = false }: { dark?: boolean }) {
           dark ? "text-white" : "text-ink"
         )}
       >
-        tiggy<span className="text-brand-500">.</span>
+        tiggy <span className="font-semibold">voice</span>
+        <span className="text-brand-500">.</span>
       </span>
     </span>
   );

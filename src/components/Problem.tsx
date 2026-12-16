@@ -1,26 +1,26 @@
-import { CalendarX, Clock, MessagesSquare } from "lucide-react";
+import { CalendarX, MessagesSquare, PhoneMissed } from "lucide-react";
 import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 
 const PROBLEMS = [
   {
-    icon: Clock,
-    title: "Enquiries waiting for a response",
+    icon: PhoneMissed,
+    title: "Missed calls during peak hours",
     description:
-      "Messages that arrive during busy periods can sit unanswered until someone has a moment to reply.",
+      "Calls ringing out while your front desk handles walk-ins, billing, and doctors.",
   },
   {
     icon: MessagesSquare,
-    title: "Repeated questions, every day",
+    title: "Same questions, 40 times a day",
     description:
-      "Services, timings and fees are asked again and again — the same answers, typed out each time.",
+      "Timings, consultation fees, and directions answered repeatedly by hand.",
   },
   {
     icon: CalendarX,
-    title: "Appointment requests lost in busy chats",
+    title: "Lost patients after 8 PM & Sundays",
     description:
-      "Patient preferences can get buried in long message threads and become hard to follow up.",
+      "Evening callers don’t leave voicemails—they book elsewhere.",
   },
 ];
 
@@ -33,10 +33,10 @@ export function Problem() {
           eyebrow="The problem"
           title={
             <span id="problem-heading">
-              Your clinic can&apos;t always be available to answer every message.
+              Your clinic can&apos;t always pick up on the first ring.
             </span>
           }
-          description="Patient enquiries don't always arrive when your staff are available — and the longer they wait, the harder they are to pick up."
+          description="Patients call when your receptionist is with a walk-in, on lunch break, or after 8 PM — and if nobody answers, they call the next clinic on Google."
         />
 
         <div className="mt-14 grid gap-5 md:grid-cols-3">

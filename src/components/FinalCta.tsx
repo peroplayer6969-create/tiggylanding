@@ -13,9 +13,9 @@ import { SITE } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const NEXT_STEPS = [
-  "A short call to understand how your clinic handles enquiries today",
-  "Your services, timings and common questions configured for Tiggy",
-  "Customers booked directly on WhatsApp, with enquiries organised in your Google Sheet",
+  "A short call to understand how your front desk handles calls today",
+  "Your timings, fees and doctor schedules taught to Tiggy Voice",
+  "Calls answered on your existing number, bookings saved in Google Sheets",
 ];
 
 const CLINIC_TYPES = [
@@ -78,13 +78,14 @@ export function FinalCta() {
                 className="mt-6 text-balance text-3xl font-bold leading-[1.15] tracking-tight text-cream sm:text-4xl"
               >
                 <WordReveal
-                  text="Make every WhatsApp enquiry easier to manage."
+                  text="Never miss another patient call."
                   delay={200}
                 />
               </h2>
               <p className="mt-4 text-pretty text-base leading-relaxed text-cream/75 sm:text-lg">
-                Discover how Tiggy could help your clinic manage incoming
-                enquiries more consistently.
+                Discover how Tiggy Voice could answer your clinic&apos;s calls
+                and book patients into your Google Sheet — in English, Hindi,
+                and Kannada.
               </p>
 
               <ul className="mt-8 space-y-3.5">
@@ -182,7 +183,7 @@ export function FinalCta() {
                       <Textarea
                         id="message"
                         name="message"
-                        placeholder="For example: how your clinic currently handles WhatsApp enquiries."
+                        placeholder="For example: how your clinic currently handles incoming patient calls."
                       />
                     </div>
 

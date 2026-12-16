@@ -13,9 +13,9 @@ export function Footer() {
           <div className="md:col-span-5">
             <Logo dark />
             <p className="mt-5 max-w-sm text-pretty text-[15px] leading-relaxed text-cream/65">
-              Tiggy is a structured WhatsApp enquiry assistant for independent
-              clinics — guiding patient conversations and keeping enquiries
-              organised, even outside clinic hours.
+              Tiggy Voice is an AI phone receptionist for independent Indian
+              clinics—answering calls in English, Hindi, and Kannada and
+              booking straight into Google Sheets, 24/7.
             </p>
           </div>
 

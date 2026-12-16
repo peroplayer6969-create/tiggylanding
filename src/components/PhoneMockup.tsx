@@ -2,185 +2,118 @@
 
 import * as React from "react";
 import {
-  CheckCheck,
+  Check,
   Mic,
-  MoreVertical,
-  Paperclip,
+  Phone,
+  PhoneOff,
+  Play,
   RotateCcw,
   Sheet,
-  Smile,
+  Volume2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-type Msg =
-  | { id: number; kind: "patient" | "tiggy"; text: string; time: string }
-  | { id: number; kind: "summary"; service: string; day: string; time: string };
+type Speaker = "caller" | "tiggy";
 
-type MsgInput =
-  | { kind: "patient" | "tiggy"; text: string }
-  | { kind: "summary"; service: string; day: string };
-
-type Stage = "menu" | "afterInfo" | "service" | "priceFollow" | "day" | "done";
-
-const MENU_OPTIONS = ["Book an appointment", "Prices & treatments", "Clinic timings"];
-const SERVICE_OPTIONS = ["Consultation", "Check-up", "Other enquiry"];
-const DAY_OPTIONS = ["Tomorrow morning", "Tomorrow afternoon", "This weekend"];
-
-const INITIAL_MESSAGES: Msg[] = [
+const SCRIPT: { speaker: Speaker; text: string }[] = [
+  { speaker: "caller", text: "Hi, is Dr. Rao free tomorrow at 5 PM for a checkup?" },
   {
-    id: 1,
-    kind: "patient",
-    text: "Hi, I'd like to enquire about an appointment this week.",
-    time: "9:41 AM",
+    speaker: "tiggy",
+    text: "Hello! Yes, Dr. Ananya Rao has 5:00 PM open tomorrow. Consultation is ₹500. May I book that under your name?",
   },
+  { speaker: "caller", text: "Yes, Rohan Sharma, 98450 12345." },
   {
-    id: 2,
-    kind: "tiggy",
-    text: "Hello, and welcome to Maple Clinic. I can help with appointments, treatment information and clinic timings. What would you like to do?",
-    time: "9:41 AM",
+    speaker: "tiggy",
+    text: "Confirmed for tomorrow at 5:00 PM, Rohan. See you at SmileCare Dental!",
   },
 ];
 
-function now() {
-  return new Date().toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit" });
+/** When each line appears (ms from call start), and when the call wraps up. */
+const LINE_DELAYS = [700, 2600, 5000, 6900];
+const FINISH_AT = 8600;
+
+const BAR_COUNT = 28;
+const BAR_HEIGHTS = Array.from({ length: BAR_COUNT }, (_, i) => 8 + ((i * 7) % 5) * 5);
+
+function formatSeconds(total: number) {
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  return `${m}:${String(s).padStart(2, "0")}`;
 }
 
 /**
- * Interactive demonstration of a Tiggy conversation with a fictional clinic.
- * Clicking an option advances the structured flow, exactly as a patient would.
+ * Interactive demonstration of a Tiggy Voice call with a fictional clinic.
+ * Pressing "Start Sample Call" animates a voice waveform and plays a short
+ * booking transcript, ending with the booking saved to Google Sheets.
  */
 export function PhoneMockup() {
-  const [messages, setMessages] = React.useState<Msg[]>(INITIAL_MESSAGES);
-  const [stage, setStage] = React.useState<Stage>("menu");
-  const [options, setOptions] = React.useState<string[]>(MENU_OPTIONS);
-  const [intent, setIntent] = React.useState<"book" | "price">("book");
-  const [service, setService] = React.useState("Consultation");
-  const [typing, setTyping] = React.useState(false);
-  const idRef = React.useRef(3);
+  const [linesShown, setLinesShown] = React.useState(0);
+  const [playing, setPlaying] = React.useState(false);
+  const [finished, setFinished] = React.useState(false);
+  const [seconds, setSeconds] = React.useState(0);
+  const timersRef = React.useRef<ReturnType<typeof setTimeout>[]>([]);
+  const intervalRef = React.useRef<ReturnType<typeof setInterval> | null>(null);
   const scrollRef = React.useRef<HTMLDivElement>(null);
-  const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
   React.useEffect(() => {
     const el = scrollRef.current;
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
-  }, [messages, typing, options]);
+  }, [linesShown, finished]);
 
   React.useEffect(
     () => () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
+      timersRef.current.forEach(clearTimeout);
+      if (intervalRef.current) clearInterval(intervalRef.current);
     },
     []
   );
 
-  const reset = React.useCallback(() => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    setMessages(INITIAL_MESSAGES);
-    setStage("menu");
-    setOptions(MENU_OPTIONS);
-    setIntent("book");
-    setService("Consultation");
-    setTyping(false);
-    idRef.current = 3;
-  }, []);
-
-  const push = (msg: MsgInput) => {
-    const id = idRef.current++;
-    setMessages((prev) => [...prev, { ...msg, id, time: now() } as Msg]);
-  };
-
-  const choose = (label: string) => {
-    if (typing || stage === "done") return;
-    push({ kind: "patient", text: label });
-    setOptions([]);
-    setTyping(true);
-
-    timerRef.current = setTimeout(() => {
-      setTyping(false);
-      respond(label);
-    }, 750);
-  };
-
-  const respond = (label: string) => {
-    if (stage === "menu" || stage === "afterInfo") {
-      if (label === "Book an appointment") {
-        setIntent("book");
-        push({ kind: "tiggy", text: "Of course. Which service is this enquiry for?" });
-        setStage("service");
-        setOptions(SERVICE_OPTIONS);
-      } else if (label === "Prices & treatments") {
-        setIntent("price");
-        push({
-          kind: "tiggy",
-          text: "I can share the information this clinic has configured. Which service would you like to know about?",
-        });
-        setStage("service");
-        setOptions(SERVICE_OPTIONS);
-      } else if (label === "Clinic timings") {
-        push({
-          kind: "tiggy",
-          text: "This demonstration clinic is open Monday to Friday, 9:00 AM – 6:00 PM, and Saturday, 9:00 AM – 1:00 PM.",
-        });
-        setStage("afterInfo");
-        setOptions(["Book an appointment", "That's all, thanks"]);
-      } else {
-        push({
-          kind: "tiggy",
-          text: "You're welcome. If anything else comes up, just message us here.",
-        });
-        setStage("done");
-        setOptions([]);
-      }
-      return;
-    }
-
-    if (stage === "service") {
-      setService(label);
-      if (intent === "book") {
-        push({
-          kind: "tiggy",
-          text: `Thank you. When would you prefer your ${label.toLowerCase()}?`,
-        });
-        setStage("day");
-        setOptions(DAY_OPTIONS);
-      } else {
-        push({
-          kind: "tiggy",
-          text: `For a ${label.toLowerCase()}, the clinic team can confirm exact fees and next steps. Would you like to request an appointment?`,
-        });
-        setStage("priceFollow");
-        setOptions(["Yes, please", "No, thanks"]);
-      }
-      return;
-    }
-
-    if (stage === "priceFollow") {
-      if (label === "Yes, please") {
-        setIntent("book");
-        push({ kind: "tiggy", text: "When would you prefer?" });
-        setStage("day");
-        setOptions(DAY_OPTIONS);
-      } else {
-        push({
-          kind: "tiggy",
-          text: "No problem at all. Feel free to message the clinic any time.",
-        });
-        setStage("done");
-        setOptions([]);
-      }
-      return;
-    }
-
-    if (stage === "day") {
-      push({
-        kind: "tiggy",
-        text: "Perfect — thank you. I've captured your appointment request for the clinic team to review.",
-      });
-      push({ kind: "summary", service, day: label });
-      setStage("done");
-      setOptions([]);
+  const clearTimers = () => {
+    timersRef.current.forEach(clearTimeout);
+    timersRef.current = [];
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
     }
   };
+
+  const startCall = () => {
+    if (playing) return;
+    clearTimers();
+    setLinesShown(0);
+    setFinished(false);
+    setSeconds(0);
+    setPlaying(true);
+
+    intervalRef.current = setInterval(() => setSeconds((s) => s + 1), 1000);
+    LINE_DELAYS.forEach((delay, i) => {
+      timersRef.current.push(setTimeout(() => setLinesShown(i + 1), delay));
+    });
+    timersRef.current.push(
+      setTimeout(() => {
+        if (intervalRef.current) clearInterval(intervalRef.current);
+        intervalRef.current = null;
+        setPlaying(false);
+        setFinished(true);
+      }, FINISH_AT)
+    );
+  };
+
+  const nextSpeaker: Speaker | undefined = SCRIPT[linesShown]?.speaker;
+  const activeSpeaker: Speaker = finished
+    ? "tiggy"
+    : playing
+      ? (nextSpeaker ?? "tiggy")
+      : "caller";
+
+  const statusText = finished
+    ? "Call ended · Booking saved"
+    : playing
+      ? nextSpeaker === "tiggy"
+        ? "Tiggy Voice is speaking…"
+        : "Caller is speaking…"
+      : "Tap Start Sample Call below";
 
   return (
     <div className="relative mx-auto w-full max-w-[384px]">
@@ -193,25 +126,89 @@ export function PhoneMockup() {
             className="absolute left-1/2 top-2 z-20 h-[22px] w-24 -translate-x-1/2 rounded-full bg-ink"
           />
 
-          {/* Chat header */}
+          {/* Call header */}
           <header className="z-10 flex items-center gap-3 bg-whatsapp-header px-4 pb-3 pt-11 text-white">
             <span
               aria-hidden="true"
               className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-200 text-[15px] font-bold text-brand-900"
             >
-              M
+              S
             </span>
             <div className="min-w-0 flex-1 leading-tight">
-              <p className="truncate text-[15px] font-semibold">Maple Clinic</p>
-              <p className="text-[12px] text-cream/70">Business account · demo</p>
+              <p className="truncate text-[15px] font-semibold">SmileCare Dental Clinic</p>
+              <p className="text-[12px] text-cream/70">Voice call · demo</p>
             </div>
-            <MoreVertical className="size-5 shrink-0 text-cream/80" aria-hidden="true" />
+            <Phone className="size-5 shrink-0 text-cream/80" aria-hidden="true" />
           </header>
 
-          {/* Messages */}
+          {/* Live call status + waveform */}
+          <div className="chat-bg flex flex-col items-center px-4 pb-3 pt-4">
+            <span className="relative inline-flex">
+              {playing ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-0 animate-ping rounded-full bg-brand-500/30"
+                  style={{ animationDuration: "1.8s" }}
+                />
+              ) : null}
+              <span
+                aria-hidden="true"
+                className="relative grid size-14 place-items-center rounded-full bg-charcoal font-serif text-2xl italic text-cream shadow-soft"
+              >
+                S
+              </span>
+            </span>
+            <p className="mt-2.5 text-[15px] font-semibold leading-tight text-ink">
+              SmileCare Dental Clinic
+            </p>
+            <p className="mt-0.5 text-[13px] text-muted" aria-live="polite">
+              {statusText}
+              {playing || finished ? ` · ${formatSeconds(seconds)}` : ""
+              }
+            </p>
+
+            {/* Voice waveform */}
+            <div
+              aria-hidden="true"
+              className="mt-2.5 flex h-9 items-center gap-[3px]"
+            >
+              {BAR_HEIGHTS.map((h, i) => (
+                <span
+                  key={i}
+                  className={cn(
+                    "w-[3px] origin-center rounded-full",
+                    playing
+                      ? cn(
+                          "animate-eq",
+                          activeSpeaker === "tiggy" ? "bg-brand-500" : "bg-taupe"
+                        )
+                      : "bg-taupe/50"
+                  )}
+                  style={{
+                    height: `${h}px`,
+                    animationDelay: `${(i % 7) * 90}ms`,
+                    animationDuration: `${0.7 + (i % 3) * 0.15}s`,
+                  }}
+                />
+              ))}
+            </div>
+
+            <div className="mt-1.5 flex items-center gap-1.5" aria-label="Languages: English, Hindi, Kannada">
+              {["English", "Hindi", "ಕನ್ನಡ"].map((lang) => (
+                <span
+                  key={lang}
+                  className="rounded-full border border-line bg-white/80 px-2.5 py-0.5 text-[11px] font-medium text-ink/70 shadow-sm"
+                >
+                  {lang}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Live transcript */}
           <div
             ref={scrollRef}
-            className="chat-bg no-scrollbar flex-1 space-y-2 overflow-y-auto px-3 py-4"
+            className="chat-bg no-scrollbar flex-1 space-y-2 overflow-y-auto px-3 py-3"
             aria-live="polite"
           >
             <p className="mx-auto w-fit rounded-md bg-white/90 px-2.5 py-1 text-[11px] font-medium text-muted shadow-sm">
@@ -221,125 +218,139 @@ export function PhoneMockup() {
               Demonstration only —
               <br />a fictional clinic,
               <br />
-              not a live WhatsApp connection.
+              not a live phone line.
             </p>
 
-            {messages.map((msg) => {
-              if (msg.kind === "summary") {
-                return (
-                  <div
-                    key={msg.id}
-                    className="ml-auto w-[86%] animate-msg-in rounded-xl border border-line bg-white p-3 shadow-soft"
-                    role="status"
-                  >
-                    <p className="flex items-center gap-2 text-[13px] font-semibold text-ink">
-                      <span className="grid size-6 place-items-center rounded-md bg-brand-100 text-brand-700">
-                        <Sheet className="size-3.5" aria-hidden="true" />
-                      </span>
-                      Appointment request captured
-                    </p>
-                    <dl className="mt-2.5 space-y-1 text-[13px]">
-                      <div className="flex justify-between gap-3">
-                        <dt className="text-muted">Service</dt>
-                        <dd className="font-medium text-ink">{msg.service}</dd>
-                      </div>
-                      <div className="flex justify-between gap-3">
-                        <dt className="text-muted">Preferred time</dt>
-                        <dd className="font-medium text-ink">{msg.day}</dd>
-                      </div>
-                    </dl>
-                    <p className="mt-2.5 border-t border-dashed border-line pt-2 text-[12px] text-muted">
-                      Added to the clinic&apos;s enquiry sheet for the team to review.
-                    </p>
-                  </div>
-                );
-              }
-              const outgoing = msg.kind === "tiggy";
+            {linesShown === 0 && !finished ? (
+              <div className="mx-auto mt-3 max-w-[85%] rounded-xl border border-dashed border-taupe/60 bg-white/60 px-4 py-3 text-center text-[13px] leading-snug text-muted">
+                Press &ldquo;Start Sample Call&rdquo; to hear how a patient
+                booking sounds.
+              </div>
+            ) : null}
+
+            {SCRIPT.slice(0, linesShown).map((line, i) => {
+              const outgoing = line.speaker === "tiggy";
               return (
                 <div
-                  key={msg.id}
+                  key={i}
                   className={cn(
-                    "max-w-[84%] animate-msg-in rounded-lg px-3 py-2 shadow-sm",
+                    "max-w-[86%] animate-msg-in rounded-lg px-3 py-2 shadow-sm",
                     outgoing
                       ? "ml-auto rounded-tr-none bg-whatsapp-out"
                       : "mr-auto rounded-tl-none bg-white"
                   )}
                 >
-                  <p className="text-[14px] leading-snug text-ink">{msg.text}</p>
-                  <p className="mt-1 flex items-center justify-end gap-1 text-[11px] text-muted">
-                    {msg.time}
-                    {outgoing ? (
-                      <CheckCheck className="size-3.5 text-brand-600" aria-hidden="true" />
-                    ) : null}
+                  <p
+                    className={cn(
+                      "mb-0.5 text-[10px] font-bold uppercase tracking-wider",
+                      outgoing ? "text-brand-700" : "text-taupe-dark"
+                    )}
+                  >
+                    {outgoing ? "Tiggy Voice" : "Caller"}
                   </p>
+                  <p className="text-[14px] leading-snug text-ink">{line.text}</p>
                 </div>
               );
             })}
 
-            {typing ? (
+            {finished ? (
               <div
-                className="mr-auto flex animate-msg-in items-center gap-1.5 rounded-lg rounded-tl-none bg-white px-3.5 py-3 shadow-sm"
-                aria-label="Tiggy is typing"
+                className="mx-auto w-[92%] animate-msg-in rounded-xl border border-line bg-white p-3 shadow-soft"
+                role="status"
               >
-                {[0, 1, 2].map((i) => (
-                  <span
-                    key={i}
-                    className="size-1.5 animate-bounce rounded-full bg-muted"
-                    style={{ animationDelay: `${i * 160}ms` }}
-                  />
-                ))}
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="flex flex-1 items-center gap-2 text-[13px] font-semibold text-ink">
+                    <span className="grid size-6 place-items-center rounded-md bg-brand-100 text-brand-700">
+                      <Sheet className="size-3.5" aria-hidden="true" />
+                    </span>
+                    Booking confirmed
+                  </p>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-brand-100 px-2.5 py-0.5 text-[11px] font-semibold text-brand-800">
+                    <Check className="size-3" aria-hidden="true" />
+                    Added to Google Sheet
+                  </span>
+                </div>
+                <dl className="mt-2.5 space-y-1 text-[13px]">
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-muted">Patient</dt>
+                    <dd className="font-medium text-ink">Rohan Sharma · 98450 12345</dd>
+                  </div>
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-muted">Doctor</dt>
+                    <dd className="font-medium text-ink">Dr. Ananya Rao</dd>
+                  </div>
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-muted">When</dt>
+                    <dd className="font-medium text-ink">Tomorrow · 5:00 PM</dd>
+                  </div>
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-muted">Consultation</dt>
+                    <dd className="font-medium text-ink">₹500</dd>
+                  </div>
+                </dl>
+                <p className="mt-2.5 border-t border-dashed border-line pt-2 text-[12px] text-muted">
+                  Call transcript and summary saved for your team.
+                </p>
               </div>
             ) : null}
           </div>
 
-          {/* Quick-reply options */}
-          {options.length > 0 ? (
-            <div className="chat-bg px-3 pb-2 pt-1">
-              <div className="overflow-hidden rounded-xl border border-line bg-white shadow-sm">
-                {options.map((opt) => (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => choose(opt)}
-                    disabled={typing}
-                    className="block w-full border-b border-line px-4 py-3 text-center text-[14px] font-medium text-brand-700 transition-colors last:border-b-0 hover:bg-brand-50 disabled:opacity-50"
-                  >
-                    {opt}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ) : null}
-
-          {/* Fake message composer */}
-          <div className="flex items-center gap-2 bg-[#efe9db] px-3 py-2.5">
-            <div className="flex h-10 flex-1 items-center gap-2 rounded-full bg-white px-3 text-[14px] text-muted shadow-sm">
-              <Smile className="size-5 shrink-0" aria-hidden="true" />
-              <span className="flex-1">Message</span>
-              <Paperclip className="size-[18px] shrink-0" aria-hidden="true" />
-            </div>
-            <span
-              aria-hidden="true"
-              className="grid size-10 shrink-0 place-items-center rounded-full bg-whatsapp-accent text-charcoal-deep shadow-sm"
-            >
+          {/* Call controls (decorative) */}
+          <div
+            aria-hidden="true"
+            className="flex items-center justify-center gap-5 bg-[#efe9db] px-3 py-3"
+          >
+            <span className="grid size-11 place-items-center rounded-full border border-line bg-white text-ink/70 shadow-sm">
               <Mic className="size-5" />
+            </span>
+            <span
+              className={cn(
+                "grid size-14 place-items-center rounded-full shadow-soft transition-colors",
+                playing
+                  ? "bg-brand-500 text-charcoal-deep"
+                  : "bg-charcoal text-cream"
+              )}
+            >
+              <PhoneOff className="size-6 rotate-[135deg]" />
+            </span>
+            <span className="grid size-11 place-items-center rounded-full border border-line bg-white text-ink/70 shadow-sm">
+              <Volume2 className="size-5" />
             </span>
           </div>
         </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-center gap-3">
+      <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
         <Button
           type="button"
-          variant="secondary"
-          size="sm"
-          onClick={reset}
-          className="bg-white/80"
+          onClick={startCall}
+          disabled={playing}
+          aria-live="off"
         >
-          <RotateCcw aria-hidden="true" />
-          Replay demo
+          {playing ? (
+            <>
+              <Phone aria-hidden="true" />
+              Call in progress…
+            </>
+          ) : finished ? (
+            <>
+              <RotateCcw aria-hidden="true" />
+              Replay Call
+            </>
+          ) : (
+            <>
+              <Play aria-hidden="true" />
+              Start Sample Call
+            </>
+          )}
         </Button>
-        <p className="text-xs text-muted">Try the buttons in the chat.</p>
+        <p className="text-xs text-muted">
+          {playing
+            ? "Listening to the sample call…"
+            : finished
+              ? "Booking saved to Google Sheet."
+              : "Hear a patient booking by voice."}
+        </p>
       </div>
     </div>
   );

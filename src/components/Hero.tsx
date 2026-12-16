@@ -10,9 +10,10 @@ import { VortexGrid } from "@/components/VortexGrid";
 import { Reveal } from "@/components/Reveal";
 
 const TRUST_POINTS = [
-  "Guided WhatsApp conversations",
-  "Your clinic's own information",
-  "Enquiries organised in Google Sheets",
+  "Natural voice calls (EN/HI/KN)",
+  "Works on your existing number",
+  "Bookings saved in Google Sheets",
+  "Zero missed after-hours calls",
 ];
 
 function FloatingCard({
@@ -101,20 +102,21 @@ export function Hero() {
           </Reveal>
 
           <h1 className="mt-6 text-balance text-[2.75rem] font-bold leading-[1.05] tracking-tight text-ink sm:text-6xl lg:text-[4.35rem]">
-            <WordReveal text="Every patient enquiry deserves a" delay={150} stagger={70} />{" "}
+            <WordReveal text="Every missed patient call deserves an" delay={150} stagger={70} />{" "}
             <AnimatedWord
               delay={150 + 5 * 70}
               className="font-serif font-normal italic tracking-normal text-brand-600"
             >
-              response.
+              answer.
             </AnimatedWord>
           </h1>
 
           <Reveal delay={160}>
             <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted sm:text-xl">
-              Tiggy helps your clinic handle WhatsApp enquiries, answer common
-              questions and capture appointment requests — even when your team
-              is busy or the clinic is closed.
+              Tiggy Voice answers your clinic&apos;s incoming phone calls 24/7
+              in English, Hindi, and Kannada — handling routine questions and
+              booking appointments straight into your Google Sheet, even when
+              your front desk is busy or closed.
             </p>
           </Reveal>
 
@@ -140,7 +142,7 @@ export function Hero() {
               </Button>
             </div>
             <p className="mt-4 text-sm text-muted">
-              Guided, structured conversations — set up around your clinic.
+              Works on your existing number — no change for patients.
             </p>
           </Reveal>
 
@@ -171,13 +173,13 @@ export function Hero() {
               <FloatingCard
                 className="-left-16 top-32 animate-float-slow xl:-left-28"
                 icon={<Clock3 className="size-5" />}
-                title="Outside clinic hours"
-                subtitle="Conversation guided, details captured"
+                title="After-hours calls answered"
+                subtitle="Even when your clinic is closed"
               />
               <FloatingCard
                 className="-right-2 top-10 animate-float-slower xl:-right-6"
                 icon={<Sheet className="size-5" />}
-                title="Enquiry captured"
+                title="Booking confirmed"
                 subtitle="Added to your Google Sheet"
               />
               <PhoneMockup />
