@@ -43,6 +43,11 @@ Everything is in `src/lib/site.ts`:
 
 - `demoFormEndpoint` — POST endpoint for the demo-request form. While empty,
   the form confirms locally and tells the visitor it is a placeholder.
+- `NEXT_PUBLIC_CLINIC_DASHBOARD_URL` (env var, see `.env.example`) — base URL
+  of the clinic dashboard service (e.g. your Render URL); the nav's
+  "Clinic Login" link opens `<url>/clinic` in a new tab. Falls back to
+  `http://localhost:4000/clinic`. In Vercel, set it under Settings →
+  Environment Variables and redeploy after changing it.
 - `voiceDemoUrl` — optional Bangalore demo-line / callback URL once available.
 - Contact email in the footer ("to be added") and the Privacy Policy in the
   footer are placeholders — no contact details are invented.

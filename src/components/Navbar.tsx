@@ -1,11 +1,11 @@
 "use client";
 
 import * as React from "react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, LogIn, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/Logo";
 import { BackToTop, ScrollProgress } from "@/components/motion";
-import { NAV_LINKS } from "@/lib/site";
+import { CLINIC_DASHBOARD_URL, NAV_LINKS } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
@@ -53,6 +53,15 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <a
+            href={CLINIC_DASHBOARD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-brand-50 hover:text-ink sm:inline-flex"
+          >
+            <LogIn className="size-4" aria-hidden="true" />
+            Clinic Login
+          </a>
           <Button asChild className="hidden sm:inline-flex">
             <a href="#contact">
               Request a Demo
@@ -86,7 +95,17 @@ export function Navbar() {
               </li>
             ))}
           </ul>
-          <Button asChild className="mt-4 w-full" size="lg">
+          <a
+            href={CLINIC_DASHBOARD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            className="mt-1 flex items-center gap-2 rounded-xl px-3 py-3 text-base font-medium text-muted transition-colors hover:bg-brand-50 hover:text-ink"
+          >
+            <LogIn className="size-5" aria-hidden="true" />
+            Clinic Login
+          </a>
+          <Button asChild className="mt-2 w-full" size="lg">
             <a href="#contact" onClick={() => setOpen(false)}>
               Request a Demo
               <ArrowRight aria-hidden="true" />
