@@ -8,7 +8,7 @@ const FEATURES = [
     icon: AudioLines,
     title: "Natural Indian-language calls",
     description:
-      "Speaks naturally in English, Hindi, and Kannada—switching mid-call when your patient does.",
+      "Speaks naturally in 11 Indian languages—English, Hindi, Kannada, and more—switching mid-call when your patient does.",
   },
   {
     icon: ShieldCheck,

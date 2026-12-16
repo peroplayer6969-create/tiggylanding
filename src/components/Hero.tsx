@@ -10,7 +10,7 @@ import { VortexGrid } from "@/components/VortexGrid";
 import { Reveal } from "@/components/Reveal";
 
 const TRUST_POINTS = [
-  "Natural voice calls (EN/HI/KN)",
+  "Natural voice calls in 11 Indian languages",
   "Works on your existing number",
   "Bookings saved in Google Sheets",
   "Zero missed after-hours calls",
@@ -114,7 +114,8 @@ export function Hero() {
           <Reveal delay={160}>
             <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted sm:text-xl">
               Tiggy Voice answers your clinic&apos;s incoming phone calls 24/7
-              in English, Hindi, and Kannada — handling routine questions and
+              in 11 Indian languages (English, Hindi, Kannada, and more),
+              handling routine questions and
               booking appointments straight into your Google Sheet, even when
               your front desk is busy or closed.
             </p>

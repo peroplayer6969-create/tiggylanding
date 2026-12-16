@@ -1,6 +1,6 @@
 const ITEMS = [
   "24/7 voice receptionist",
-  "Speaks English, Hindi & Kannada",
+  "Speaks 11 Indian languages",
   "Keeps your existing number",
   "Books into Google Sheets",
   "Zero missed calls",

@@ -84,8 +84,8 @@ export function FinalCta() {
               </h2>
               <p className="mt-4 text-pretty text-base leading-relaxed text-cream/75 sm:text-lg">
                 Discover how Tiggy Voice could answer your clinic&apos;s calls
-                and book patients into your Google Sheet — in English, Hindi,
-                and Kannada.
+                and book patients into your Google Sheet — in 11 Indian
+                languages: English, Hindi, Kannada, and more.
               </p>
 
               <ul className="mt-8 space-y-3.5">

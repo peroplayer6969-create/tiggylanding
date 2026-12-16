@@ -26,7 +26,7 @@ const playfair = Playfair_Display({
 export const metadata: Metadata = {
   title: "Tiggy Voice — AI Voice Receptionist for Independent Indian Clinics",
   description:
-    "Tiggy Voice answers your clinic's incoming phone calls 24/7 in English, Hindi, and Kannada — handling routine questions and booking appointments straight into your Google Sheet, even when your front desk is busy or closed.",
+    "Tiggy Voice answers your clinic's incoming phone calls 24/7 in 11 Indian languages — English, Hindi, Kannada, and more — handling routine questions and booking appointments straight into your Google Sheet, even when your front desk is busy or closed.",
   keywords: [
     "AI voice receptionist for clinics",
     "clinic phone answering service",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Tiggy Voice — AI Voice Receptionist for Independent Indian Clinics",
     description:
-      "A 24/7 AI voice receptionist that answers patient calls in English, Hindi, and Kannada and books appointments straight into Google Sheets — on your existing number.",
+      "A 24/7 AI voice receptionist that answers patient calls in 11 Indian languages and books appointments straight into Google Sheets — on your existing number.",
     type: "website",
   },
 };

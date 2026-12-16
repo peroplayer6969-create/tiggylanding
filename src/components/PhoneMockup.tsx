@@ -193,8 +193,8 @@ export function PhoneMockup() {
               ))}
             </div>
 
-            <div className="mt-1.5 flex items-center gap-1.5" aria-label="Languages: English, Hindi, Kannada">
-              {["English", "Hindi", "ಕನ್ನಡ"].map((lang) => (
+            <div className="mt-1.5 flex items-center gap-1.5" aria-label="Languages: English, Hindi, Kannada, and 8 more Indian languages">
+              {["English", "Hindi", "ಕನ್ನಡ", "+8 more"].map((lang) => (
                 <span
                   key={lang}
                   className="rounded-full border border-line bg-white/80 px-2.5 py-0.5 text-[11px] font-medium text-ink/70 shadow-sm"

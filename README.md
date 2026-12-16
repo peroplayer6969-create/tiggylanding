@@ -1,8 +1,9 @@
 # Tiggy Voice — landing page
 
 A single-page marketing site for **Tiggy Voice**, a 24/7 AI voice receptionist
-for independent Indian clinics — answering calls in English, Hindi, and
-Kannada on the clinic's existing number and booking straight into Google
+for independent Indian clinics — answering calls in 11 Indian languages
+(English, Hindi, Kannada, and more) on the clinic's existing number and
+booking straight into Google
 Sheets. Built with Next.js (App Router), TypeScript,
 Tailwind CSS and shadcn-style UI components (Button, Badge, Card, Input,
 Label, Textarea in `src/components/ui/`).
